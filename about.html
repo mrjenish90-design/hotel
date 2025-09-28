@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 80px;
+      background-color: rgb(18, 18, 62);
+      color: white;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin: 0 23px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+
+    nav ul li a:hover {
+      color: rgb(153, 153, 226);
+    }
+
+    .firstsection {
+      position: relative;
+      width: 100%;
+      height: 700px;
+      display: flex;
+
+    }
+
+    .firstsection .bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .leftsection {
+      position: relative;
+      z-index: 1;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+
+    .about-text {
+      color: #FFD700;
+      margin: 100px;
+      padding-right: 50px;
+      display: flex;
+    }
+
+    .ab-text {
+      color: #f5f5f5;
+      padding-left: 50px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+   .about-container {
+  display: flex;
+  flex-wrap: wrap;   /* chhoti screen par neeche chale jayenge */
+  gap: 20px;         /* boxes ke beech space */
+  margin-top: 20px;
+}
+
+.about-box {
+  display: flex;
+  align-items: center;
+  background: #fff;  /* box ke liye white background */
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1 1 45%;     /* har box half width lega */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.about-box img {
+  width: 500px;
+  height: 400px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-right: 20px;
+  width: 50%;
+}
+
+.about-1 {
+  font-size: 25px;
+  font-weight: bold;
+  color: #333;
+}
+
+.about-1 p {
+  font-size: 14px;
+  font-weight: normal;
+  margin-top: 8px;
+  color: #555;
+  
+}
+
+.about-room h2{
+ text-align: center;
+
+}
+
+
+
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px;
+  background-color: #ffffff;
+  gap: 20px;
+}
+
+.about-t1 {
+  width: 50%; /* Fixed width for text */
+}
+
+.about-t1 h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about-t1 p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-image {
+  width: 50%; /* Fixed width for image */
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.footer {
+  background: #1c1c1c;
+  color: #fff;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-box h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.footer-box p {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 10px;
+}
+
+.footer-box .phone {
+  font-size: 18px;
+  color: #fff;
+  margin-top: 5px;
+}
+
+/* Social Icons */
+.social-icons a {
+  color: #fff;
+  font-size: 20px;
+  margin-right: 12px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #e63946;
+}
+
+/* Newsletter */
+.newsletter {
+  display: flex;
+  margin-top: 15px;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: #000;
+  color: #fff;
+}
+
+.newsletter button {
+  background: #c44;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.newsletter button:hover {
+  background: #a33;
+}
+</style>
+
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="left"> Hotel Zarara</div>
+      <div class="right">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">About</a></li>
+          <li><a href="/">Services</a></li>
+          <li><a href="/">Booking</a></li>
+          <li><a href="/">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="firstsection">
+      <img src="about.jpg" alt="Hotel Image" class="bg">
+
+      <div class="leftsection">
+        <div class="about-text">About US
+          <div class="year">(1996)</div>
+
+        </div>
+
+        <div class="ab-text">"Welcome to our hotel, where comfort meets luxury</div>
+        <div class="ab-text">We strive to provide an unforgettable stay for every guest</div>
+
+      </div>
+    </section>
+
+ <section class="about-room">
+  <h2>Why Choose Our Hotel?</h2>
+  <div class="about-container">
+    <div class="about-box">
+      <img src="abou1.jpg" alt="Luxury Rooms">
+      <div class="about-1"><h1>Luxury Rooms</h1>
+        <p> <p>Our luxury rooms are designed with modern interiors, premium bedding, 
+        and elegant décor to ensure maximum comfort. Each room offers 
+        breathtaking views, 24/7 room service, and world-class amenities 
+        for an unforgettable stay.</p></p>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="about-section">
+    <div class="about-t1">
+      <h1>  Dining Hall</h1>
+      <p>Welcome to our spacious dining hall, where elegance meets comfort. Enjoy a variety of gourmet dishes in a serene and beautifully designed setting. Perfect for family gatherings, business meetings, or casual meals, our dining hall offers a delightful experience for every guest</p>
+    </div>
+    <div class="about-image">
+      <img src="dining.jpg" alt="Luxury Room">
+    </div>
+  </section>
+
+  <hr>
+   <section class="about-room">
+  <div class="about-container">
+    <div class="about-box">
+      <img src="best.jpg" alt="Our Story">
+      <div class="about-1"><h1>Our Story</h1>
+        <p> <p>Since our inception, we have believed that every guest is like family. Our mission is to provide a warm, welcoming, and memorable experience for everyone who walks through our doors. From attention to detail to personalized service, we make sure every stay feels like home.</p></p>
+      </div>
+    </div>
+  </div>
+
+   </section>
+
+  </main>
+
+      <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Phone Support -->
+    <div class="footer-box">
+      <h3>Phone Support</h3>
+      <p>24 HOURS A DAY</p>
+      <p class="phone">+01 345 647 745</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-box">
+      <h3>Connect With Us</h3>
+      <p>SOCIAL MEDIA CHANNELS</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <p>SIGN UP FOR SPECIAL OFFERS</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Insert your email" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+
+</html>

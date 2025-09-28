@@ -1,0 +1,508 @@
+DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 23px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        nav ul li a:hover {
+            color: rgb(153, 153, 226);
+        }
+
+
+        .firstsection {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            /* adjust as needed */
+            overflow: hidden;
+        }
+
+        .firstsection .bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* image puri section cover kare */
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 30%;
+            /* vertical center */
+            right: 50px;
+            /* distance from right */
+            transform: translateY(-50%);
+            color: white;
+            /* white text */
+            text-align: right;
+            font-weight: bold;
+            /* text right aligned */
+        }
+
+        .overlay-text .service {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .overlay-text .subtitle {
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            /* chhoti screen par neeche chale jayenge */
+            gap: 20px;
+            /* boxes ke beech space */
+            margin-top: 20px;
+        }
+
+        .about-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            /* box ke liye white background */
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1 1 45%;
+            /* har box half width lega */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-box img {
+            width: 500px;
+            height: 400px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 20px;
+            width: 50%;
+        }
+
+        .about-1 {
+            font-size: 25px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .about-1 p {
+            font-size: 18px;
+            font-weight: normal;
+            margin-top: 8px;
+            color: #555;
+
+        }
+
+        .about-room h2 {
+            text-align: center;
+
+        }
+
+
+
+        .about-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+            background-color: #ffffff;
+            gap: 20px;
+        }
+
+        .about-t1 {
+            width: 50%;
+            /* Fixed width for text */
+        }
+
+        .about-t1 h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about-t1 p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            width: 50%;
+            /* Fixed width for image */
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .rooms-section {
+  padding: 50px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.rooms-section h2 {
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.rooms-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.room {
+  background-color: #fff;
+  width: 300px;  
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.room:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.room img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.room h3 {
+  font-size: 22px;
+  margin: 15px 0 10px 0;
+}
+
+.room p {
+  font-size: 16px;
+  color: #555;
+  padding: 0 10px 10px 10px;
+  line-height: 1.5;
+}
+
+.room .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+.book-btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background-color: #e67e22;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.book-btn:hover {
+  background-color: #cf6e1c;
+}
+
+.footer {
+  background: #1c1c1c;
+  color: #fff;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-box h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.footer-box p {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 10px;
+}
+
+.footer-box .phone {
+  font-size: 18px;
+  color: #fff;
+  margin-top: 5px;
+}
+
+/* Social Icons */
+.social-icons a {
+  color: #fff;
+  font-size: 20px;
+  margin-right: 12px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #e63946;
+}
+
+/* Newsletter */
+.newsletter {
+  display: flex;
+  margin-top: 15px;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: #000;
+  color: #fff;
+}
+
+.newsletter button {
+  background: #c44;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.newsletter button:hover {
+  background: #a33;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="left">Hotel Zarara</div>
+            <div class="right">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/">About</a></li>
+                    <li><a href="/">Services</a></li>
+                    <li><a href="/">Booking</a></li>
+                    <li><a href="/">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+
+        <section class="firstsection">
+            <img src="service.jpg" alt="Hotel Image" class="bg">
+
+            <div class="overlay-text">
+                <div class="service">Our Services</div>
+                <div class="subtitle">Luxury & Comfortable Stay</div>
+            </div>
+        </section>
+
+    
+
+        </section>
+        <hr>
+        <section class="about-section">
+            <div class="about-t1">
+                <h1> Room Services</h1>
+                <p>Experience the ultimate comfort with our 24/7 room service. Whether you want a relaxing meal in the privacy of your room or special requests fulfilled at any hour, our dedicated staff ensures every need is met with care and precision.</p>
+            </div>
+            <div class="about-image">
+                <img src="room service.jpg" alt="Luxury Room">
+            </div>
+        </section>
+<hr>
+            <section class="about-room">
+            <div class="about-container">
+                <div class="about-box">
+                    <img src="gym.jpg" alt="Our Story">
+                    <div class="about-1">
+                        <h1>GYM</h1>
+                        <p>
+                        <p>Maintain your fitness routine even while traveling. Our state-of-the-art gym offers modern equipment, personalized guidance, and a serene environment to keep you energized and healthy throughout your stay.</p>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        <hr>
+
+        <section class="about-section">
+            <div class="about-t1">
+                <h1> Free Wifi</h1>
+                <p>Stay seamlessly connected with our high-speed complimentary Wi-Fi available across the hotel. Whether you are working, streaming, or sharing memories, enjoy reliable and fast internet service wherever you go.</p>
+            </div>
+            <div class="about-image">
+                <img src="free wifi.jpg" alt="Luxury Room">
+            </div>
+        </section>
+        <hr>
+
+             <section class="about-room">
+            <div class="about-container">
+                <div class="about-box">
+                    <img src="swimming Pool.jpg" alt="Our Story">
+                    <div class="about-1">
+                        <h1>Swimming-Pool</h1>
+                        <p>
+                        <p>Dive into relaxation at our pristine swimming pool. Whether you want to enjoy a refreshing morning swim, unwind in the serene environment, or spend quality leisure time with family, our pool area is designed for comfort, style, and ultimate enjoyment.</p>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        <hr>
+
+        <section class="rooms-section">
+  <h2>Our Rooms</h2>
+  <div class="rooms-container">
+    <div class="room">
+      <img src="room1.jpg" alt="Deluxe Room">
+      <h3>Deluxe Room</h3>
+      <p>Comfortable and elegant room with modern amenities.</p>
+      <div class="price">₹3,500 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+    <div class="room">
+      <img src="room2.jpg" alt="Luxury Room">
+      <h3>Luxury Room</h3>
+      <p>Spacious room designed for ultimate comfort.</p>
+      <div class="price">₹5,000 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+    <div class="room">
+      <img src="room3.jpg" alt="Suite">
+      <h3>Suite</h3>
+      <p>Premium suite with exclusive facilities.</p>
+      <div class="price">₹7,500 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+    <div class="room">
+      <img src="room4.jpg" alt="Standard Room">
+      <h3>Standard Room</h3>
+      <p>Cozy and functional room for a pleasant stay.</p>
+      <div class="price">₹2,500 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+    <div class="room">
+      <img src="room5.jpg" alt="Executive Room">
+      <h3>Executive Room</h3>
+      <p>Well-appointed room for business or leisure travelers.</p>
+      <div class="price">₹4,500 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+    <div class="room">
+      <img src="room6.jpg" alt="Presidential Suite">
+      <h3>Presidential Suite</h3>
+      <p>Luxurious suite with premium amenities and comfort.</p>
+      <div class="price">₹10,000 / night</div>
+      <a href="/booking.html" class="book-btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+
+    </main>
+
+      <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Phone Support -->
+    <div class="footer-box">
+      <h3>Phone Support</h3>
+      <p>24 HOURS A DAY</p>
+      <p class="phone">+01 345 647 745</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-box">
+      <h3>Connect With Us</h3>
+      <p>SOCIAL MEDIA CHANNELS</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <p>SIGN UP FOR SPECIAL OFFERS</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Insert your email" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+
+  </div>
+</footer>
+
+
+</body>
+
+</html>
